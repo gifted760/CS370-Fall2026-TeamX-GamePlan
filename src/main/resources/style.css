@@ -27,9 +27,71 @@
     -fx-cursor: hand;
 }
 
+/* Icon-only buttons: smaller, squarer padding */
+.icon-button {
+    -fx-padding: 8px 10px;
+}
+
+/* Icons inside buttons match the white button text */
+.button .ikonli-font-icon {
+    -fx-icon-color: white;
+    -fx-icon-size: 20px;
+}
+
 /* Button hover effect */
 .button:hover {
     -fx-background-color: #4478BD;
+}
+
+/* Green button for add task */
+.button.add-button {
+    -fx-background-color: #2E8B57;
+}
+
+.button.add-button:hover {
+    -fx-background-color: #3AA76A;
+}
+
+/* Red button for deleted task */
+.button.delete-button {
+    -fx-background-color: #C0392B;
+}
+
+.button.delete-button:hover {
+    -fx-background-color: #E04A3B;
+}
+
+/* Level ring (SortLevelExp): number inside a ring that fills with EXP */
+.level-ring-track {
+    -fx-fill: transparent;
+    -fx-stroke: #DCE4F0;
+    -fx-stroke-width: 5;
+}
+
+.level-ring-progress {
+    -fx-fill: transparent;
+    -fx-stroke: #315A96;
+    -fx-stroke-width: 5;
+}
+
+.label.level-number {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.label.level-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.label.level-exp {
+    -fx-font-size: 12px;
+    -fx-text-fill: #5A6F91;
+}
+
+/* Gold ring once the max level is reached */
+.level-ring.max-level .level-ring-progress {
+    -fx-stroke: #F2C14E;
 }
 
 /* Disabled buttons */
@@ -74,4 +136,9 @@
     -fx-background-radius: 8px;
     -fx-border-radius: 8px;
     -fx-border-color: #DCE4F0;
+}
+
+.progress-bar {
+    -fx-pref-width: 125px;
+    -fx-pref-height: 20px;
 }
