@@ -38,6 +38,9 @@ import java.util.List;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.control.ContentDisplay;
+import javafx.scene.control.Tooltip;
+import org.kordamp.ikonli.javafx.FontIcon;
 
 
 public class MainWindow extends Application {
@@ -47,7 +50,7 @@ public class MainWindow extends Application {
 
     // Most recent removal is on top, so undo restores newest first
     private final Deque<RemovedTask> undoStack = new ArrayDeque<>();
-    private final Button undoButton = new Button("Undo");
+    private final Button undoButton = iconButton("Undo", "fa-undo");
 
     // How due dates are shown in the task table, e.g. "Nov 21, 2026"
     private static final DateTimeFormatter DUE_DATE_FORMAT = DateTimeFormatter.ofPattern("MMM d, yyyy");
@@ -116,7 +119,6 @@ public class MainWindow extends Application {
         // Title on top, then the menu bar (buttons and level) underneath it
         VBox topSection = new VBox(10, titleLabel);
         topSection.setAlignment(Pos.CENTER);
-        topSection.setPadding(new Insets(15));
         root.setTop(topSection);
 
         //task list
@@ -233,12 +235,13 @@ public class MainWindow extends Application {
         root.setCenter(centerSection);
 
         // Buttons
-        Button addButton = new Button("Add Task");
-        Button editButton = new Button("Edit Task");
-        Button deleteButton = new Button("Delete Task");
-        Button settingsButton = new Button("Settings");
-        Button calendarButton = new Button("Calendar");
-        Button completeButton = new Button("Complete");
+        Button addButton = iconButton("Add Task", "fa-plus");
+        addButton.getStyleClass().add("add-button"); // green, see style.css
+        Button editButton = iconButton("Edit Task", "fa-pencil");
+        Button deleteButton = iconButton("Delete Task", "fa-trash");
+        deleteButton.getStyleClass().add("delete-button"); // red, see style.css
+        Button calendarButton = iconButton("Calendar", "fa-calendar");
+        Button completeButton = iconButton("Complete", "fa-check");
 
         //Complete button action
         completeButton.setOnAction(e -> {
@@ -476,12 +479,12 @@ public class MainWindow extends Application {
         updateUndoButton(); // starts disabled
 
         // Task buttons, centered under the title
-        HBox taskButtons = new HBox(10, addButton, deleteButton, editButton, undoButton);
+        HBox taskButtons = new HBox(10, addButton, editButton, deleteButton, undoButton);
         taskButtons.setAlignment(Pos.CENTER);
         taskButtons.setMaxWidth(Region.USE_PREF_SIZE); // only as wide as the buttons, so it stays centered
 
-        // Other buttons on the right (Settings and Calendar may move later)
-        HBox otherButtons = new HBox(10, completeButton, settingsButton, calendarButton);
+        // Other buttons on the right
+        HBox otherButtons = new HBox(10, completeButton, calendarButton);
         otherButtons.setAlignment(Pos.CENTER_RIGHT);
 
         // Level/EXP on the left, other buttons on the right
@@ -585,6 +588,14 @@ public class MainWindow extends Application {
         RemovedTask last = undoStack.peek();
         undoButton.setDisable(last == null);
         undoButton.setText(last == null ? "Undo" : "Undo");
+    }
+    // A button that shows only an icon; its text is kept for the hover tooltip and screen readers
+    private static Button iconButton(String text, String iconCode) {
+        Button button = new Button(text, new FontIcon(iconCode));
+        button.setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
+        button.setTooltip(new Tooltip(text));
+        button.getStyleClass().add("icon-button");
+        return button;
     }
     private void updateExpDisplay(){
         levelExp.updateDisplay();
