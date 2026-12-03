@@ -1,0 +1,59 @@
+
+/* GamePlan Shop Styling */
+
+.root {
+    -fx-background-color: #F4F7FC;
+    -fx-font-family: "Arial";
+}
+
+.label {
+    -fx-text-fill: #243B63;
+    -fx-font-size: 14px;
+}
+
+.button {
+    -fx-background-color: #315B96;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10px;
+    -fx-padding: 12px 20px;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #4778B5;
+}
+
+/* Galaxy skin button */
+.galaxy-button {
+    -fx-background-color: #7855C5;
+}
+
+.galaxy-button:hover {
+    -fx-background-color: #9674E0;
+}
+
+/* Forest skin button */
+.forest-button {
+    -fx-background-color: #39734D;
+}
+
+.forest-button:hover {
+    -fx-background-color: #52966A;
+}
+
+/* Default skin button */
+.default-button {
+    -fx-background-color: #64748B;
+}
+
+.default-button:hover {
+    -fx-background-color: #8494A8;
+}
+
+/* Locked skins */
+.button:disabled {
+    -fx-opacity: 0.55;
+    -fx-cursor: default;
+}
