@@ -13,7 +13,6 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.scene.control.Alert;
@@ -54,59 +53,19 @@ public class MainWindow extends Application {
 
     // How due dates are shown in the task table, e.g. "Nov 21, 2026"
     private static final DateTimeFormatter DUE_DATE_FORMAT = DateTimeFormatter.ofPattern("MMM d, yyyy");
-    //Creates a array of finished tasks
+    //Creates an array of finished tasks
     private final ObservableList<Task> completedTasks =
             FXCollections.observableArrayList();
 
-    static class Task{
-        private final String name;
-        private final LocalDate dueDate;
-        private final int points;
-        private final String description; // optional, empty if none given
-
-        Task(String taskName, LocalDate taskDate, int taskPoints){
-            this(taskName, taskDate, taskPoints, "");
-        }
-
-        Task(String taskName, LocalDate taskDate, int taskPoints, String taskDescription){
-            name = taskName;
-            dueDate = taskDate;
-            points = taskPoints;
-            description = taskDescription == null ? "" : taskDescription.trim();
-        }
-
-
-        public String getName() {
-            return name;
-        }
-
-        public LocalDate getDueDate() {
-            return dueDate;
-        }
-
-        public int getPoints() {
-            return points;
-        }
-
-        public String getDescription() {
-            return description;
-        }
-
-        public boolean hasDescription() {
-            return !description.isEmpty();
-        }
-
-        @Override
-        public String toString(){
-            return name + " | Due: " + dueDate + " | Points: " + points;
-        }
-    }
     private final ExpSystem expSystem = new ExpSystem();
     private final SortLevelExp levelExp = new SortLevelExp(expSystem);
     private final Label expLabel = new Label();
     private final ProgressBar expBar = new ProgressBar(0);
     @Override
     public void start(Stage stage) {
+        // Style every window with the current theme (see ThemeManager / style.css)
+        ThemeManager.start();
+
         // Main window layout
         BorderPane root = new BorderPane();
 
@@ -157,7 +116,7 @@ public class MainWindow extends Application {
                         if (confirmed) {
                             removeTask(getTableView(), task, "Complete");
                         } else {
-                            checkBox.setSelected(false); // user cancelled, so uncheck the box
+                            checkBox.setSelected(false); // user canceled, so uncheck the box
                         }
                     }
                 });
@@ -185,7 +144,7 @@ public class MainWindow extends Application {
 
             {
                 descriptionLabel.setFont(Font.font(11));
-                descriptionLabel.setFill(Color.GRAY);
+                descriptionLabel.getStyleClass().add("task-description"); // gray, see style.css
                 // Wrap long descriptions to the column's width (minus the cell's padding)
                 descriptionLabel.wrappingWidthProperty().bind(column.widthProperty().subtract(16));
                 // Hidden descriptions take up no space
@@ -242,6 +201,10 @@ public class MainWindow extends Application {
         deleteButton.getStyleClass().add("delete-button"); // red, see style.css
         Button calendarButton = iconButton("Calendar", "fa-calendar");
         Button completeButton = iconButton("Complete", "fa-check");
+        Button themeButton = iconButton("Theme", "fa-adjust");
+
+        // Theme button: opens a window to pick the app's theme
+        themeButton.setOnAction(e -> new ThemePickerWindow(stage).show());
 
         //Complete button action
         completeButton.setOnAction(e -> {
@@ -354,12 +317,12 @@ public class MainWindow extends Application {
 
             // Fields to edit the selected task
             TextField editNameField = new
-                    TextField(selectedTask.name);
+                    TextField(selectedTask.getName());
             DatePicker editDueDateField = new
-                    DatePicker(selectedTask.dueDate);
+                    DatePicker(selectedTask.getDueDate());
             TextField editPointsField = new
-                    TextField(String.valueOf(selectedTask.points));
-            TextArea editDescriptionField = new TextArea(selectedTask.description);
+                    TextField(String.valueOf(selectedTask.getPoints()));
+            TextArea editDescriptionField = new TextArea(selectedTask.getDescription());
             editDescriptionField.setPromptText("Optional: add any extra details");
             editDescriptionField.setPrefRowCount(3);
             editDescriptionField.setPrefColumnCount(20); // default is 40, too wide for the window
@@ -426,7 +389,7 @@ public class MainWindow extends Application {
             editTaskWindow.setScene(editScene);
             editTaskWindow.show();
 
-        }); // End of Edit Task fuctionality
+        }); // End of Edit Task functionality
 
         // Delete Task functionality
         deleteButton.setOnAction(event -> {
@@ -465,6 +428,7 @@ public class MainWindow extends Application {
 
 // Create the calendar scene
         Scene calendarScene = new Scene(taskCalendar, 1000, 700);
+        ThemeManager.exclude(calendarScene); // CalendarFX has its own styling
         calendarWindow.setScene(calendarScene);
 
 // Open the calendar when the button is clicked
@@ -484,7 +448,7 @@ public class MainWindow extends Application {
         taskButtons.setMaxWidth(Region.USE_PREF_SIZE); // only as wide as the buttons, so it stays centered
 
         // Other buttons on the right
-        HBox otherButtons = new HBox(10, completeButton, calendarButton);
+        HBox otherButtons = new HBox(10, completeButton, calendarButton, themeButton);
         otherButtons.setAlignment(Pos.CENTER_RIGHT);
 
         // Level/EXP on the left, other buttons on the right
@@ -507,11 +471,6 @@ public class MainWindow extends Application {
 
         // Display window
         Scene scene = new Scene(root, 1250, 750);
-
-        // Apply modern GamePlan styling
-        scene.getStylesheets().add(
-                getClass().getResource("style.css").toExternalForm()
-        );
 
         scene.getAccelerators().put(
                 new KeyCodeCombination(KeyCode.Z, KeyCombination.SHORTCUT_DOWN),

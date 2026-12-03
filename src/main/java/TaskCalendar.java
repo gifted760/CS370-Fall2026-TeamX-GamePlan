@@ -12,7 +12,7 @@ public class TaskCalendar extends BorderPane {
     // Calendar that stores our tasks
     private final Calendar taskCalendar = new Calendar("My Tasks");
 
-    public TaskCalendar(ObservableList<MainWindow.Task> tasks) {
+    public TaskCalendar(ObservableList<Task> tasks) {
 
         // Create the CalendarFX display
         CalendarView calendarView = new CalendarView();
@@ -39,19 +39,19 @@ public class TaskCalendar extends BorderPane {
 
         // Refresh calendar whenever the task list changes
         tasks.addListener(
-                (javafx.collections.ListChangeListener<MainWindow.Task>)
+                (javafx.collections.ListChangeListener<Task>)
                         change -> updateTasks(tasks)
         );
     }
 
     // Refresh all tasks in the calendar
-    private void updateTasks(ObservableList<MainWindow.Task> tasks) {
+    private void updateTasks(ObservableList<Task> tasks) {
 
         // Remove old calendar entries
         taskCalendar.clear();
 
         // Add each task to its due date
-        for (MainWindow.Task task : tasks) {
+        for (Task task : tasks) {
 
             // Create entry with task name and points
             Entry<?> entry = new Entry<>(
