@@ -1,8 +1,27 @@
 /* GamePlan Modern GUI */
 
+.root {
+    -bg: #F4F7FC;             /* window background */
+    -surface: white;          /* table background, rows */
+    -surface-alt: #F5F8FD;    /* alternating table rows */
+    -header: #E5ECF7;         /* table column headers */
+    -selected: #DCE9FC;       /* selected table row */
+    -border: #DCE4F0;         /* borders, empty level ring */
+    -text: #243B63;           /* normal text */
+    -text-muted: #5A6F91;     /* secondary text (EXP, descriptions) */
+    -primary: #315A96;        /* buttons, level ring */
+    -primary-hover: #4478BD;
+    -on-primary: white;       /* text/icons on buttons */
+    -success: #2E8B57;        /* add button */
+    -success-hover: #3AA76A;
+    -danger: #C0392B;         /* delete button */
+    -danger-hover: #E04A3B;
+    -gold: #F2C14E;           /* max level ring */
+}
+
 /* Main application background */
 .root {
-    -fx-background-color: #F4F7FC;
+    -fx-background-color: -bg;
     -fx-font-family: "Arial";
 }
 
@@ -13,13 +32,13 @@
 
 /* Labels */
 .label {
-    -fx-text-fill: #243B63;
+    -fx-text-fill: -text;
 }
 
 /* Modern buttons */
 .button {
-    -fx-background-color: #315A96;
-    -fx-text-fill: white;
+    -fx-background-color: -primary;
+    -fx-text-fill: -on-primary;
     -fx-font-size: 13px;
     -fx-font-weight: bold;
     -fx-background-radius: 10px;
@@ -32,45 +51,45 @@
     -fx-padding: 8px 10px;
 }
 
-/* Icons inside buttons match the white button text */
+/* Icons inside buttons match the button text */
 .button .ikonli-font-icon {
-    -fx-icon-color: white;
+    -fx-icon-color: -on-primary;
     -fx-icon-size: 20px;
 }
 
 /* Button hover effect */
 .button:hover {
-    -fx-background-color: #4478BD;
+    -fx-background-color: -primary-hover;
 }
 
 /* Green button for add task */
 .button.add-button {
-    -fx-background-color: #2E8B57;
+    -fx-background-color: -success;
 }
 
 .button.add-button:hover {
-    -fx-background-color: #3AA76A;
+    -fx-background-color: -success-hover;
 }
 
 /* Red button for deleted task */
 .button.delete-button {
-    -fx-background-color: #C0392B;
+    -fx-background-color: -danger;
 }
 
 .button.delete-button:hover {
-    -fx-background-color: #E04A3B;
+    -fx-background-color: -danger-hover;
 }
 
 /* Level ring (SortLevelExp): number inside a ring that fills with EXP */
 .level-ring-track {
     -fx-fill: transparent;
-    -fx-stroke: #DCE4F0;
+    -fx-stroke: -border;
     -fx-stroke-width: 5;
 }
 
 .level-ring-progress {
     -fx-fill: transparent;
-    -fx-stroke: #315A96;
+    -fx-stroke: -primary;
     -fx-stroke-width: 5;
 }
 
@@ -86,12 +105,12 @@
 
 .label.level-exp {
     -fx-font-size: 12px;
-    -fx-text-fill: #5A6F91;
+    -fx-text-fill: -text-muted;
 }
 
 /* Gold ring once the max level is reached */
 .level-ring.max-level .level-ring-progress {
-    -fx-stroke: #F2C14E;
+    -fx-stroke: -gold;
 }
 
 /* Disabled buttons */
@@ -101,32 +120,49 @@
 
 /* Task table */
 .table-view {
-    -fx-background-color: white;
-    -fx-border-color: #DCE4F0;
+    -fx-background-color: -surface;
+    -fx-border-color: -border;
     -fx-border-radius: 8px;
     -fx-background-radius: 8px;
 }
 
 /* Table column headers */
 .table-view .column-header {
-    -fx-background-color: #E5ECF7;
+    -fx-background-color: -header;
     -fx-padding: 12px;
 }
 
-/* Task rows */
+/*
+ * Task rows
+ * -fx-background is what JavaFX uses to pick a readable (dark or light) cell text color,
+ * so each row sets it to its background color.
+ */
 .table-row-cell {
-    -fx-background-color: white;
+    -fx-background: -surface;
+    -fx-background-color: -surface;
     -fx-cell-size: 44px;
 }
 
 /* Alternating row colors */
 .table-row-cell:odd {
-    -fx-background-color: #F5F8FD;
+    -fx-background: -surface-alt;
+    -fx-background-color: -surface-alt;
 }
 
 /* Selected task */
 .table-row-cell:selected {
-    -fx-background-color: #DCE9FC;
+    -fx-background: -selected;
+    -fx-background-color: -selected;
+}
+
+/* Column divider in the selected row (JavaFX draws it white by default) */
+.table-row-cell:selected .table-cell {
+    -fx-border-color: transparent -border transparent transparent;
+}
+
+/* Gray description under a task's name */
+.task-description {
+    -fx-fill: -text-muted;
 }
 
 /* Input fields */
@@ -135,10 +171,72 @@
 .date-picker {
     -fx-background-radius: 8px;
     -fx-border-radius: 8px;
-    -fx-border-color: #DCE4F0;
+    -fx-border-color: -border;
 }
 
 .progress-bar {
     -fx-pref-width: 125px;
     -fx-pref-height: 20px;
 }
+
+/*
+ * Theme picker (ThemePickerWindow)
+ */
+.theme-picker-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.theme-card {
+    -fx-padding: 14px;
+    -fx-spacing: 8px;
+    -fx-pref-width: 170px;
+    -fx-background-color: -bg;
+    -fx-background-radius: 10px;
+    -fx-border-color: -border;
+    -fx-border-width: 3px;
+    -fx-border-radius: 10px;
+    -fx-cursor: hand;
+}
+
+.theme-card:hover {
+    -fx-border-color: -primary-hover;
+}
+
+.theme-card.current-theme {
+    -fx-border-color: -primary;
+}
+
+.label.theme-card-name {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.label.theme-card-current {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -primary;
+    -fx-graphic-text-gap: 4px;
+}
+
+.theme-card-current .ikonli-font-icon {
+    -fx-icon-color: -primary;
+    -fx-icon-size: 13px;
+}
+
+.label.theme-card-muted {
+    -fx-font-size: 11px;
+    -fx-text-fill: -text-muted;
+}
+
+/* Little color chips showing the theme's main colors */
+.theme-swatch {
+    -fx-min-width: 22px;
+    -fx-min-height: 22px;
+    -fx-background-radius: 4px;
+}
+
+.theme-swatch.primary { -fx-background-color: -primary; }
+.theme-swatch.success { -fx-background-color: -success; }
+.theme-swatch.danger  { -fx-background-color: -danger; }
+.theme-swatch.gold    { -fx-background-color: -gold; }

@@ -7,27 +7,27 @@ import javafx.beans.property.ReadOnlyObjectWrapper;
 
 public class CompletedTasksWindow extends BorderPane {
 
-    public CompletedTasksWindow(ObservableList<MainWindow.Task> completedTasks) {
+    public CompletedTasksWindow(ObservableList<Task> completedTasks) {
 
         // Table to display completed tasks
-        TableView<MainWindow.Task> table = new TableView<>(completedTasks);
+        TableView<Task> table = new TableView<>(completedTasks);
 
         // Task name
-        TableColumn<MainWindow.Task, String> nameColumn =
+        TableColumn<Task, String> nameColumn =
                 new TableColumn<>("Task");
 
         nameColumn.setCellValueFactory(data ->
                 new ReadOnlyObjectWrapper<>(data.getValue().getName()));
 
         // Due date
-        TableColumn<MainWindow.Task, Object> dateColumn =
+        TableColumn<Task, Object> dateColumn =
                 new TableColumn<>("Due Date");
 
         dateColumn.setCellValueFactory(data ->
                 new ReadOnlyObjectWrapper<>(data.getValue().getDueDate()));
 
         // Points
-        TableColumn<MainWindow.Task, Integer> pointsColumn =
+        TableColumn<Task, Integer> pointsColumn =
                 new TableColumn<>("Points");
 
         pointsColumn.setCellValueFactory(data ->
