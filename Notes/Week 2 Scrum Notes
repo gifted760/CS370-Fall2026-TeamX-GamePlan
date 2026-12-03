@@ -1,0 +1,30 @@
+10/26 
+We need to get the “Add” button working ASAP 
+Complete by 11/1 (blocking) 
+We need to get the “Delete” button working 
+We need to get the “Edit” button working 
+Develop a method to “complete” tasks 
+“Completed tasks” pane? 
+Should have a “settings” button 
+
+10/28 
+Need to get "Calendar View" working 
+Research checkbox in JavaFX 
+Research data structure for task storage 
+
+11/2 
+Adding pagination (for when tasks become too plentiful)? 
+Or scroll-bar? 
+Add (optional) description for tasks? 
+Scaling points that increment over time, establishing which tasks should be done first. Baseline idea not implementation 
+Combo multiplier for completing multiple tasks in an allotted amount of time. Baseline idea not implementation 
+
+11/4 
+Optimize task view (Sprint 3) 
+Split tasks/deadlines/points into easy-to-view fields 
+Delete task confirmation?  
+Undo delete? 
+Figure out "Sort" feature (Sprint 3) by: 
+Points 
+Deadline 
+Alphabetical Order 
