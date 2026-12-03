@@ -1,0 +1,28 @@
+/*
+ * GamePlan Dark skin
+ */
+
+.root {
+    -bg: #161B26;
+    -surface: #1F2533;
+    -surface-alt: #232A3A;
+    -header: #2A3245;
+    -selected: #2F4B78;
+    -border: #343D52;
+    -text: #E4E9F2;
+    -text-muted: #93A1BA;
+    -primary: #3D6CB0;
+    -primary-hover: #5182C9;
+    -on-primary: white;
+    -success: #2E8B57;
+    -success-hover: #3AA76A;
+    -danger: #C0392B;
+    -danger-hover: #E04A3B;
+    -gold: #F2C14E;
+
+    -fx-base: #2A3245;
+    -fx-background: -bg;
+    -fx-control-inner-background: -surface;
+    -fx-accent: -primary;
+    -fx-focus-color: -primary-hover;
+}

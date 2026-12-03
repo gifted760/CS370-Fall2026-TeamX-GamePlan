@@ -1,0 +1,56 @@
+/*
+ * GamePlan Retro skin
+ */
+
+@font-face {
+    font-family: 'Hercules Pixel Font';
+    src: url("HerculesPixelFontRegular-ovAX0.otf");
+}
+
+.root {
+    /* Old CRT terminal: near-black with a faint green glow */
+    -bg: #050A05;
+    -surface: #0B130B;
+    -surface-alt: #0F1A0F;
+    -header: #142414;
+    -selected: #1E3D1E;
+    -border: #1F3A1F;
+    -text: #39FF14;
+    -text-muted: #2BB52B;
+    -primary: #E8751A;
+    -primary-hover: #FF9233;
+    -on-primary: #050A05;
+    -success: #2BA84A;
+    -success-hover: #3CC95E;
+    -danger: #D63A2F;
+    -danger-hover: #F0503F;
+    -gold: #FFD23F;
+
+    -fx-base: #142414;
+    -fx-background: -bg;
+    -fx-control-inner-background: -surface;
+    -fx-accent: -primary;
+    -fx-focus-color: -gold;
+
+    -fx-text-background-color: -text;
+    -fx-text-inner-color: -text;
+    -fx-text-base-color: -text;
+
+    -fx-font-family: "Hercules Pixel Font";
+}
+
+.button {
+    -fx-background-radius: 0;
+}
+
+.table-view {
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+}
+
+.text-field,
+.text-area,
+.date-picker {
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+}

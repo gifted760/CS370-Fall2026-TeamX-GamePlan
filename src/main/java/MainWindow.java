@@ -63,8 +63,8 @@ public class MainWindow extends Application {
     private final ProgressBar expBar = new ProgressBar(0);
     @Override
     public void start(Stage stage) {
-        // Style every window with the current theme (see ThemeManager / style.css)
-        ThemeManager.start();
+        // Style every window with the equipped skin (see SkinManager / style.css)
+        SkinManager.start();
 
         // Main window layout
         BorderPane root = new BorderPane();
@@ -201,11 +201,6 @@ public class MainWindow extends Application {
         deleteButton.getStyleClass().add("delete-button"); // red, see style.css
         Button calendarButton = iconButton("Calendar", "fa-calendar");
         Button completeButton = iconButton("Complete", "fa-check");
-        Button themeButton = iconButton("Theme", "fa-adjust");
-
-        // Theme button: opens a window to pick the app's theme
-        themeButton.setOnAction(e -> new ThemePickerWindow(stage).show());
-
         // Shop button
         Button shopButton = iconButton("Shop", "fa-shopping-cart");
         shopButton.setOnAction(e -> ShopWindow.open(stage, expSystem));
@@ -432,7 +427,7 @@ public class MainWindow extends Application {
 
 // Create the calendar scene
         Scene calendarScene = new Scene(taskCalendar, 1000, 700);
-        ThemeManager.exclude(calendarScene); // CalendarFX has its own styling
+        SkinManager.exclude(calendarScene); // CalendarFX has its own styling
         calendarWindow.setScene(calendarScene);
 
 // Open the calendar when the button is clicked
@@ -452,7 +447,7 @@ public class MainWindow extends Application {
         taskButtons.setMaxWidth(Region.USE_PREF_SIZE); // only as wide as the buttons, so it stays centered
 
         // Other buttons on the right
-        HBox otherButtons = new HBox(10, completeButton, calendarButton, themeButton);
+        HBox otherButtons = new HBox(10, completeButton, calendarButton);
         otherButtons.setAlignment(Pos.CENTER_RIGHT);
 
 
@@ -549,10 +544,7 @@ public class MainWindow extends Application {
         updateExpDisplay();
 
         // Check if the equipped skin is still unlocked
-        ShopWindow.validateSkin(
-            taskList.getScene(),
-            expSystem.getLevel()
-        );
+        SkinManager.validate(expSystem.getLevel());
     }
     
         // Clamp in case the list got shorter since the removal

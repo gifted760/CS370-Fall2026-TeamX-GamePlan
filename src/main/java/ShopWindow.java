@@ -21,77 +21,38 @@ public class ShopWindow {
 
         Label subtitle = new Label("Complete tasks to unlock new skins!");
 
-        Label level = new Label(
-            "Current Level: " + expSystem.getLevel()
-        );
+        int playerLevel = expSystem.getLevel();
+        Label level = new Label("Current Level: " + playerLevel);
 
-        // Galaxy skin unlocks at Level 2
-        Button galaxyButton = new Button(
-            expSystem.getLevel() >= 2
-                ? "Equip Galaxy Skin"
-                : "Galaxy Skin - Locked (Level 2)"
-        );
+        VBox layout = new VBox(20, title, subtitle, level);
 
-        galaxyButton.setDisable(expSystem.getLevel() < 2);
-        galaxyButton.getStyleClass().add("galaxy-button");
+        // One button per skin, locked until the player reaches its level
+        for (SkinManager.Skin skin : SkinManager.Skin.values()) {
+            Button skinButton = new Button(buttonText(skin, playerLevel));
+            skinButton.setPrefWidth(280);
+            skinButton.setDisable(!skin.isUnlocked(playerLevel));
+            // e.g. "galaxy-button", colored in shop.css
+            skinButton.getStyleClass().add(skin.name().toLowerCase() + "-button");
 
-        // Forest skin unlocks at Level 3
-        Button forestButton = new Button(
-            expSystem.getLevel() >= 3
-                ? "Equip Forest Skin"
-                : "Forest Skin - Locked (Level 3)"
-        );
-
-        forestButton.setDisable(expSystem.getLevel() < 3);
-        forestButton.getStyleClass().add("forest-button");
-
-        // Apply Galaxy skin
-        galaxyButton.setOnAction(e -> {
-            applySkin(owner, "galaxy.css");
-            shopStage.close();
-        });
-
-        // Apply Forest skin
-        forestButton.setOnAction(e -> {
-            applySkin(owner, "forest.css");
-            shopStage.close();
-        });
-
-        // Return to the default appearance
-        Button defaultButton = new Button("Default Skin");
-        defaultButton.setPrefWidth(280);
-        defaultButton.getStyleClass().add("default-button");
-
-        defaultButton.setOnAction(e -> {
-            applySkin(owner, null);
-            shopStage.close();
-        });
+            skinButton.setOnAction(e -> {
+                SkinManager.setSkin(skin);
+                shopStage.close();
+            });
+            layout.getChildren().add(skinButton);
+        }
 
         // Close the shop
         Button closeButton = new Button("Close Shop");
         closeButton.setOnAction(e -> shopStage.close());
-
-        galaxyButton.setPrefWidth(280);
-        forestButton.setPrefWidth(280);
-
-        // Arrange the shop elements
-        VBox layout = new VBox(
-            20,
-            title,
-            subtitle,
-            level,
-            galaxyButton,
-            forestButton,
-            defaultButton,
-            closeButton
-        );
+        layout.getChildren().add(closeButton);
 
         layout.setAlignment(Pos.CENTER);
         layout.setPadding(new Insets(25));
 
-        Scene shopScene = new Scene(layout, 450, 480);
+        Scene shopScene = new Scene(layout, 450, 600);
 
-        // Apply the shop stylesheet
+        // The shop keeps its own look instead of the equipped skin
+        SkinManager.exclude(shopScene);
         shopScene.getStylesheets().add(
             ShopWindow.class.getResource("/shop.css")
                 .toExternalForm()
@@ -102,36 +63,13 @@ public class ShopWindow {
         shopStage.showAndWait();
     }
 
-    // Change the skin of the main GamePlan window
-    private static void applySkin(Stage owner, String skinFile) {
-
-        Scene mainScene = owner.getScene();
-
-        // Remove previously equipped shop skins
-        mainScene.getStylesheets().removeIf(css ->
-            css.endsWith("/galaxy.css") ||
-            css.endsWith("/forest.css")
-        );
-
-        // Apply the selected skin
-        if (skinFile != null) {
-            mainScene.getStylesheets().add(
-                ShopWindow.class.getResource("/" + skinFile)
-                    .toExternalForm()
-            );
+    private static String buttonText(SkinManager.Skin skin, int playerLevel) {
+        if (!skin.isUnlocked(playerLevel)) {
+            return skin + " Skin - Locked (Level " + skin.getUnlockLevel() + ")";
         }
-    }
-
-    // Check if the current skin is still unlocked
-    public static void validateSkin(Scene scene, int currentLevel) {
-        if (scene == null) {
-            return;
+        if (skin == SkinManager.getSkin()) {
+            return skin + " Skin - Equipped";
         }
-
-        scene.getStylesheets().removeIf(stylesheet ->
-            (stylesheet.endsWith("galaxy.css") && currentLevel < 2)
-            ||
-            (stylesheet.endsWith("forest.css") && currentLevel < 3)
-        );
+        return "Equip " + skin + " Skin";
     }
 }
