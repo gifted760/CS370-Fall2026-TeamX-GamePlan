@@ -1,0 +1,21 @@
+11/9 - 11/11 
+Need to prioritize getting the points value added to the “EXP” counter when tasks are completed 
+Should optimize the view of the level “EXP” with maybe a bar that shows movement and possibly a percentage value when gaining experience 
+Need to optimize the UI so it is easier to use and more intuitive for the user 
+All of the buttons need to be visually improved; modernization 
+Relocation of the title and buttons 
+Title needs to be at the top 
+Separate main buttons from rest (add, delete, edit, undo) and center these buttons under the title, “Welcome to GamePlan” 
+The “settings” button can become “shop” instead, and it should remain at a different part of the screen; along with the “completed tasks” and calendar” buttons 
+Should create columns for each of the task fields so that the tasks are easier to view  
+(fields: Task name, due date, points value) 
+
+11/16 - 11/18 
+“un-complete” tasks? (ctrl+z and main window “undo” do this but there isn’t a button visible on the completed tasks page) 
+Implement icons for buttons; add (+), edit (pencil), delete (trash can), completed (check mark), settings (gear), calendar 
+For sprint 4, we want to incorporate more gamified aspects: 
+Streaks for completing X tasks per day and/or X days in a row (bonus EXP) 
+“Combo multiplier” for X tasks in a short span of time? 
+Activatable items, “potion” for 2x task EXP? 
+Unlock different skins for the program theme every X levels 
+Scaling points that increment over time, increasing user retention 
