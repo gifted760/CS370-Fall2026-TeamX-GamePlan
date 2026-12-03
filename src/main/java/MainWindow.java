@@ -206,6 +206,10 @@ public class MainWindow extends Application {
         // Theme button: opens a window to pick the app's theme
         themeButton.setOnAction(e -> new ThemePickerWindow(stage).show());
 
+        // Shop button
+        Button shopButton = iconButton("Shop", "fa-shopping-cart");
+        shopButton.setOnAction(e -> ShopWindow.open(stage, expSystem));
+
         //Complete button action
         completeButton.setOnAction(e -> {
             Stage completedWindow = new Stage();
@@ -451,14 +455,22 @@ public class MainWindow extends Application {
         HBox otherButtons = new HBox(10, completeButton, calendarButton, themeButton);
         otherButtons.setAlignment(Pos.CENTER_RIGHT);
 
-        // Level/EXP on the left, other buttons on the right
+
+        // Level/EXP and Shop on the left, other buttons on the right
         BorderPane sideItems = new BorderPane();
         levelExp.setAlignment(Pos.TOP_LEFT);
-        sideItems.setLeft(levelExp);
+
+        // Place the shop next to the level display
+        HBox leftButtons = new HBox(10, levelExp, shopButton);
+        leftButtons.setAlignment(Pos.TOP_LEFT);
+
+        sideItems.setLeft(leftButtons);
         sideItems.setRight(otherButtons);
-        BorderPane.setAlignment(levelExp, Pos.TOP_LEFT);
+
+        BorderPane.setAlignment(leftButtons, Pos.TOP_LEFT);
         BorderPane.setAlignment(otherButtons, Pos.TOP_RIGHT);
         sideItems.setPickOnBounds(false); // let clicks in its empty middle reach the task buttons
+
 
         // Stack the centered task buttons over the side items so the buttons are centered
         // on the whole window, not just on the space between the side items
@@ -523,17 +535,26 @@ public class MainWindow extends Application {
     }
 
     // Put the most recently removed task back where it was
-     private void undo(TableView<Task> taskList) {
-        RemovedTask last = undoStack.poll();
-        if (last == null) return;
-        if (last.action().equals("Complete")) {
-            completedTasks.remove(last.task());
-            //remove exp earned from completed tasks
-            expSystem.removeExp(last.task().getPoints());
+    private void undo(TableView<Task> taskList) {
+    RemovedTask last = undoStack.poll();
+    if (last == null) return;
 
-            //update level, exp, and progress bar
-            updateExpDisplay();
-        }
+    if (last.action().equals("Complete")) {
+        completedTasks.remove(last.task());
+
+        //remove exp earned from completed tasks
+        expSystem.removeExp(last.task().getPoints());
+
+        //update level, exp, and progress bar
+        updateExpDisplay();
+
+        // Check if the equipped skin is still unlocked
+        ShopWindow.validateSkin(
+            taskList.getScene(),
+            expSystem.getLevel()
+        );
+    }
+    
         // Clamp in case the list got shorter since the removal
         int index = Math.min(last.index(), taskList.getItems().size());
         taskList.getItems().add(index, last.task());
