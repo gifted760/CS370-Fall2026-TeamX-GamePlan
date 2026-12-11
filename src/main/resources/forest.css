@@ -1,79 +1,27 @@
+/*
+ * GamePlan Forest skin
+ * Only colors live here; style.css uses them for every part of the app.
+ */
 
-/* Forest Skin - GamePlan */
-
-/* Main background */
 .root {
-    -fx-background-color: #E4F0E4;
-    -fx-font-family: "Arial";
-}
+    -bg: #E4F0E4;
+    -surface: #F8FAF3;
+    -surface-alt: #EEF5EC;
+    -header: #C5DEC8;
+    -selected: #B4D2B9;
+    -border: #9DBEA2;
+    -text: #28543C;
+    -text-muted: #5B7F63;
+    -primary: #39734D;
+    -primary-hover: #52966A;
+    -on-primary: white;
+    -success: #2E8B57;
+    -success-hover: #3AA76A;
+    -danger: #B03A2E;
+    -danger-hover: #CC4B3E;
+    -warning: #B7791F;
+    -gold: #E0B23C;
 
-/* Dashboard */
-.gameplan-dashboard {
-    -fx-background-color: #E4F0E4;
-}
-
-/* Labels */
-.label {
-    -fx-text-fill: #28543C;
-}
-
-/* Buttons */
-.button {
-    -fx-background-color: #39734D;
-    -fx-text-fill: white;
-    -fx-background-radius: 10px;
-}
-
-.button:hover {
-    -fx-background-color: #52966A;
-}
-
-/* Toolbar icons */
-.icon-button {
-    -fx-background-color: #39734D;
-}
-
-.icon-button .ikonli-font-icon {
-    -fx-icon-color: white;
-}
-
-/* Task table */
-.table-view {
-    -fx-background-color: #F8FAF3;
-    -fx-border-color: #9DBEA2;
-    -fx-border-radius: 8px;
-}
-
-/* Table headers */
-.table-view .column-header,
-.table-view .column-header-background,
-.table-view .filler {
-    -fx-background-color: #C5DEC8;
-}
-
-/* Task rows */
-.table-row-cell {
-    -fx-background-color: #F8FAF3;
-}
-
-.table-row-cell:odd {
-    -fx-background-color: #E4F0E4;
-}
-
-.table-cell {
-    -fx-text-fill: #28543C;
-}
-
-/* Selected task */
-.table-row-cell:selected {
-    -fx-background-color: #9DBEA2;
-}
-
-/* Experience progress */
-.progress-bar .bar {
-    -fx-background-color: #52966A;
-}
-
-.progress-bar .track {
-    -fx-background-color: #C5DEC8;
+    -fx-accent: -primary;
+    -fx-focus-color: -primary-hover;
 }

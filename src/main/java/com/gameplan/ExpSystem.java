@@ -27,6 +27,11 @@ public class ExpSystem {
         return totalExp;
     }
 
+    // Used when loading saved data
+    public void setTotalExp(long totalExp) {
+        this.totalExp = Math.max(0, totalExp);
+    }
+
     //level up exp required
     private static int expRequiredAtLevel(int level) {
         return FirstLevelUp + (level - 1) * LevelUpExp; //essentially adds +25 exp per level

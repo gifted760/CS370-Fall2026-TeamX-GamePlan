@@ -45,9 +45,10 @@ public final class SkinManager {
     private static final String BASE_STYLESHEET = "style.css";
     private static final String SKIP_KEY = "SkinManager.skip";
 
-    // Not saved between launches: EXP isn't saved either, so everyone starts at level 1
+    // Saved with the rest of the app's data (see Storage)
     private static Skin current = Skin.DEFAULT;
     private static boolean started = false;
+    private static Runnable onChange = () -> {};
 
     private SkinManager() {}
 
@@ -71,8 +72,17 @@ public final class SkinManager {
     }
 
     public static void setSkin(Skin skin) {
+        boolean changed = skin != current;
         current = skin;
         Window.getWindows().forEach(SkinManager::applyTo);
+        if (changed) {
+            onChange.run();
+        }
+    }
+
+    // Called whenever the equipped skin changes (used to save it)
+    public static void setOnChange(Runnable listener) {
+        onChange = listener;
     }
 
     public static void validate(int level) {

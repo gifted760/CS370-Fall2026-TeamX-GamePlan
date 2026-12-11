@@ -1,79 +1,30 @@
+/*
+ * GamePlan Galaxy skin
+ * Only colors live here; style.css uses them for every part of the app.
+ */
 
-/* Galaxy Skin - GamePlan */
-
-/* Main background */
 .root {
-    -fx-background-color: #18132E;
-    -fx-font-family: "Arial";
-}
+    -bg: #18132E;
+    -surface: #241B40;
+    -surface-alt: #2D224D;
+    -header: #332453;
+    -selected: #514078;
+    -border: #514078;
+    -text: #E9D5FF;
+    -text-muted: #B7A3DA;
+    -primary: #7855C5;
+    -primary-hover: #9674E0;
+    -on-primary: white;
+    -success: #2E8B57;
+    -success-hover: #3AA76A;
+    -danger: #E0566A;
+    -danger-hover: #F06A7D;
+    -warning: #F0A93B;
+    -gold: #F2C14E;
 
-/* Dashboard */
-.gameplan-dashboard {
-    -fx-background-color: #18132E;
-}
-
-/* Labels */
-.label {
-    -fx-text-fill: #E9D5FF;
-}
-
-/* Buttons */
-.button {
-    -fx-background-color: #7855C5;
-    -fx-text-fill: white;
-    -fx-background-radius: 10px;
-}
-
-.button:hover {
-    -fx-background-color: #9674E0;
-}
-
-/* Toolbar icons */
-.icon-button {
-    -fx-background-color: #7855C5;
-}
-
-.icon-button .ikonli-font-icon {
-    -fx-icon-color: white;
-}
-
-/* Task table */
-.table-view {
-    -fx-background-color: #241B40;
-    -fx-border-color: #514078;
-    -fx-border-radius: 8px;
-}
-
-/* Table headers */
-.table-view .column-header,
-.table-view .column-header-background,
-.table-view .filler {
-    -fx-background-color: #332453;
-}
-
-/* Task rows */
-.table-row-cell {
-    -fx-background-color: #241B40;
-}
-
-.table-row-cell:odd {
-    -fx-background-color: #2D224D;
-}
-
-.table-cell {
-    -fx-text-fill: #E9D5FF;
-}
-
-/* Selected task */
-.table-row-cell:selected {
-    -fx-background-color: #514078;
-}
-
-/* Experience progress */
-.progress-bar .bar {
-    -fx-background-color: #A78BFA;
-}
-
-.progress-bar .track {
-    -fx-background-color: #332453;
+    -fx-base: #332453;
+    -fx-background: -bg;
+    -fx-control-inner-background: -surface;
+    -fx-accent: -primary;
+    -fx-focus-color: -primary-hover;
 }

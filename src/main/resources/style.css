@@ -1,10 +1,14 @@
-/* GamePlan Modern GUI */
+/* GamePlan Modern GUI
+ *
+ * Skins (dark.css, galaxy.css, ...) are loaded after this file and only change the
+ * color variables below, so everything here works in every skin.
+ */
 
 .root {
     -bg: #F4F7FC;             /* window background */
     -surface: white;          /* table background, rows */
     -surface-alt: #F5F8FD;    /* alternating table rows */
-    -header: #E5ECF7;         /* table column headers */
+    -header: #E5ECF7;         /* table column headers, group rows */
     -selected: #DCE9FC;       /* selected table row */
     -border: #DCE4F0;         /* borders, empty level ring */
     -text: #243B63;           /* normal text */
@@ -14,9 +18,10 @@
     -on-primary: white;       /* text/icons on buttons */
     -success: #2E8B57;        /* add button */
     -success-hover: #3AA76A;
-    -danger: #C0392B;         /* delete button */
+    -danger: #C0392B;         /* delete button, overdue */
     -danger-hover: #E04A3B;
-    -gold: #F2C14E;           /* max level ring */
+    -warning: #D68910;        /* medium priority, streak at risk */
+    -gold: #F2C14E;           /* max level ring, level-up notice */
 }
 
 /* Main application background */
@@ -33,6 +38,22 @@
 /* Labels */
 .label {
     -fx-text-fill: -text;
+}
+
+.label.app-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.label.muted-label,
+.muted-label .ikonli-font-icon {
+    -fx-text-fill: -text-muted;
+    -fx-icon-color: -text-muted;
+}
+
+.label.section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
 }
 
 /* Modern buttons */
@@ -80,6 +101,38 @@
     -fx-background-color: -danger-hover;
 }
 
+/* Quieter buttons: Cancel, and text-only links like "Clear" */
+.button.secondary-button {
+    -fx-background-color: -border;
+    -fx-text-fill: -text;
+}
+
+.button.secondary-button:hover {
+    -fx-background-color: -header;
+}
+
+.button.link-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -primary;
+    -fx-padding: 4px 6px;
+    -fx-font-weight: normal;
+}
+
+.button.link-button .ikonli-font-icon {
+    -fx-icon-color: -text-muted;
+    -fx-icon-size: 12px;
+}
+
+.button.link-button:hover {
+    -fx-underline: true;
+    -fx-background-color: transparent;
+}
+
+/* Disabled buttons */
+.button:disabled {
+    -fx-opacity: 0.5;
+}
+
 /* Level ring (SortLevelExp): number inside a ring that fills with EXP */
 .level-ring-track {
     -fx-fill: transparent;
@@ -113,23 +166,97 @@
     -fx-stroke: -gold;
 }
 
-/* Disabled buttons */
-.button:disabled {
-    -fx-opacity: 0.5;
+/* Daily streak, next to the level */
+.label.streak-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -text-muted;
 }
 
-/* Task table */
-.table-view {
+.streak-label .ikonli-font-icon {
+    -fx-icon-size: 18px;
+    -fx-icon-color: -text-muted;
+}
+
+.streak-label.streak-active .ikonli-font-icon {
+    -fx-icon-color: #E8641B;
+}
+
+.streak-label.streak-at-risk .ikonli-font-icon {
+    -fx-icon-color: -warning;
+}
+
+.label.streak-label.streak-active {
+    -fx-text-fill: -text;
+}
+
+/* Tabs (Tasks / Calendar) */
+.tab-pane > .tab-header-area {
+    -fx-padding: 0 0 0 0;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: -header;
+    -fx-background-radius: 8px 8px 0 0;
+    -fx-padding: 6px 14px;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: -primary;
+}
+
+.tab .tab-label {
+    -fx-text-fill: -text;
+    -fx-font-weight: bold;
+}
+
+.tab .ikonli-font-icon {
+    -fx-icon-color: -text;
+}
+
+.tab:selected .tab-label {
+    -fx-text-fill: -on-primary;
+}
+
+.tab:selected .ikonli-font-icon {
+    -fx-icon-color: -on-primary;
+}
+
+.tab-pane > .tab-header-area > .tab-header-background {
+    -fx-background-color: transparent;
+}
+
+.tab-pane > .tab-content-area {
+    -fx-background-color: transparent;
+}
+
+/* Tables: the task list (a tree table) and the completed-tasks table */
+.table-view,
+.tree-table-view {
     -fx-background-color: -surface;
     -fx-border-color: -border;
-    -fx-border-radius: 8px;
-    -fx-background-radius: 8px;
+    -fx-border-radius: 0 8px 8px 8px;
+    -fx-background-radius: 0 8px 8px 8px;
 }
 
 /* Table column headers */
-.table-view .column-header {
+.table-view .column-header,
+.tree-table-view .column-header,
+.table-view .column-header-background,
+.tree-table-view .column-header-background,
+.table-view .filler,
+.tree-table-view .filler {
     -fx-background-color: -header;
-    -fx-padding: 12px;
+}
+
+.table-view .column-header,
+.tree-table-view .column-header {
+    -fx-padding: 10px;
+}
+
+.column-header .label {
+    -fx-text-fill: -text;
+    -fx-font-weight: bold;
 }
 
 /*
@@ -137,7 +264,8 @@
  * -fx-background is what JavaFX uses to pick a readable (dark or light) cell text color,
  * so each row sets it to its background color.
  */
-.table-row-cell {
+.table-row-cell,
+.tree-table-row-cell {
     -fx-background: -surface;
     -fx-background-color: -surface;
     -fx-cell-size: 44px;
@@ -150,9 +278,16 @@
 }
 
 /* Selected task */
-.table-row-cell:selected {
+.table-row-cell:selected,
+.tree-table-row-cell:selected {
     -fx-background: -selected;
     -fx-background-color: -selected;
+}
+
+.table-cell,
+.tree-table-cell {
+    -fx-text-fill: -text;
+    -fx-border-color: transparent;
 }
 
 /* Column divider in the selected row (JavaFX draws it white by default) */
@@ -160,18 +295,223 @@
     -fx-border-color: transparent -border transparent transparent;
 }
 
+/* Group rows: Overdue, Today, Next 7 Days, Later */
+.tree-table-row-cell.group-row {
+    -fx-background: -header;
+    -fx-background-color: -header;
+    -fx-cell-size: 34px;
+}
+
+.label.group-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.label.group-title.group-overdue {
+    -fx-text-fill: -danger;
+}
+
+.label.group-count {
+    -fx-text-fill: -text-muted;
+    -fx-background-color: -surface;
+    -fx-background-radius: 10px;
+    -fx-padding: 1px 8px;
+    -fx-font-size: 11px;
+}
+
+/* Subtask rows, under their task */
+.tree-table-row-cell.subtask-row {
+    -fx-cell-size: 32px;
+    -fx-background-color: -surface-alt;
+    -fx-background: -surface-alt;
+}
+
+.tree-table-row-cell.subtask-row:selected {
+    -fx-background: -selected;
+    -fx-background-color: -selected;
+}
+
+.label.subtask-done {
+    -fx-text-fill: -text-muted;
+}
+
+.label.subtask-done .text {
+    -fx-strikethrough: true;
+}
+
+/* The expand arrow next to tasks with subtasks */
+.tree-table-row-cell .tree-disclosure-node .arrow {
+    -fx-background-color: -text-muted;
+}
+
+/* Task name line: name, category tag and badges */
+.label.task-name {
+    -fx-font-size: 13px;
+}
+
+.label.category-tag {
+    -fx-text-fill: -text-muted;
+    -fx-font-size: 11px;
+    -fx-background-color: -surface-alt;
+    -fx-border-color: -border;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 1px 7px;
+}
+
+.label.badge {
+    -fx-text-fill: -text-muted;
+    -fx-font-size: 11px;
+}
+
+.badge .ikonli-font-icon {
+    -fx-icon-color: -text-muted;
+    -fx-icon-size: 12px;
+}
+
 /* Gray description under a task's name */
 .task-description {
     -fx-fill: -text-muted;
+    -fx-font-size: 11px;
 }
+
+/* Scheduled column */
+.label.schedule-label {
+    -fx-text-fill: -text;
+}
+
+.schedule-label .ikonli-font-icon {
+    -fx-icon-color: -primary;
+}
+
+/* Due column */
+.label.overdue {
+    -fx-text-fill: -danger;
+    -fx-font-weight: bold;
+}
+
+.overdue .ikonli-font-icon {
+    -fx-icon-color: -danger;
+}
+
+.label.due-today {
+    -fx-font-weight: bold;
+}
+
+/* Priority column */
+.priority-high .ikonli-font-icon { -fx-icon-color: -danger; }
+.priority-medium .ikonli-font-icon { -fx-icon-color: -warning; }
+.priority-low .ikonli-font-icon { -fx-icon-color: -text-muted; }
+.label.priority-low { -fx-text-fill: -text-muted; }
 
 /* Input fields */
 .text-field,
 .text-area,
-.date-picker {
+.date-picker,
+.combo-box,
+.spinner {
     -fx-background-radius: 8px;
     -fx-border-radius: 8px;
     -fx-border-color: -border;
+}
+
+.text-field,
+.text-area {
+    -fx-prompt-text-fill: -text-muted;
+}
+
+.text-field.quick-add {
+    -fx-padding: 9px 12px;
+    -fx-font-size: 13px;
+}
+
+/* Add/Edit Task form */
+.label.form-section {
+    -fx-font-weight: bold;
+    -fx-text-fill: -text-muted;
+}
+
+.label.form-error {
+    -fx-text-fill: -danger;
+}
+
+/* Notices in the bottom-right corner (Toast) */
+.toast {
+    -fx-background-color: -primary;
+    -fx-background-radius: 12px;
+    -fx-padding: 12px 16px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 14, 0, 0, 4);
+    -fx-cursor: hand;
+}
+
+.toast .label {
+    -fx-text-fill: -on-primary;
+}
+
+.toast .ikonli-font-icon {
+    -fx-icon-color: -on-primary;
+    -fx-icon-size: 16px;
+}
+
+.toast .label.toast-title {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.toast .label.toast-message {
+    -fx-font-size: 12px;
+}
+
+.toast.toast-highlight {
+    -fx-background-color: -gold;
+}
+
+.toast.toast-highlight .label {
+    -fx-text-fill: #3B2F00;
+}
+
+.toast.toast-highlight .ikonli-font-icon {
+    -fx-icon-color: #3B2F00;
+}
+
+/* Progress window: number tiles and chart */
+.stat-tile {
+    -fx-background-color: -surface;
+    -fx-border-color: -border;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 12px;
+}
+
+.label.stat-value {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.stat-value .ikonli-font-icon {
+    -fx-icon-color: -primary;
+    -fx-icon-size: 20px;
+}
+
+.label.stat-caption {
+    -fx-text-fill: -text-muted;
+    -fx-font-size: 11px;
+}
+
+.chart-title,
+.axis {
+    -fx-text-fill: -text;
+    -fx-tick-label-fill: -text-muted;
+}
+
+.chart-bar {
+    -fx-bar-fill: -primary;
+    -fx-background-color: -primary;
+    -fx-background-radius: 4px 4px 0 0;
+}
+
+.chart-plot-background {
+    -fx-background-color: -surface;
 }
 
 .progress-bar {

@@ -1,0 +1,52 @@
+/*
+ * Loaded on the calendar (before CalendarFX's own calendar.css) so the app's skins don't
+ * restyle it: the skins' rules for .button, .label and so on would otherwise win over
+ * CalendarFX's built-in look. Stylesheets added to a node beat the window's stylesheets.
+ */
+
+.task-calendar {
+    -fx-base: #ececec;
+    -fx-background: #f4f4f4;
+    -fx-control-inner-background: white;
+    -fx-accent: #0096c9;
+    -fx-focus-color: #039ed3;
+    -fx-text-background-color: #333333;
+    -fx-text-base-color: #333333;
+    -fx-text-inner-color: #333333;
+    -fx-font-family: "System";
+    -fx-background-color: white;
+    -fx-border-color: #dce4f0;
+    -fx-border-radius: 0 8px 8px 8px;
+    -fx-background-radius: 0 8px 8px 8px;
+}
+
+.label {
+    -fx-text-fill: -fx-text-background-color;
+}
+
+.button,
+.toggle-button {
+    -fx-background-color: -fx-shadow-highlight-color, -fx-outer-border, -fx-inner-border, -fx-body-color;
+    -fx-background-insets: 0 0 -1 0, 0, 1, 2;
+    -fx-background-radius: 3px, 3px, 2px, 1px;
+    -fx-padding: 0.333333em 0.666667em 0.333333em 0.666667em;
+    -fx-text-fill: -fx-text-base-color;
+    -fx-font-size: 1em;
+    -fx-font-weight: normal;
+}
+
+.button:hover,
+.toggle-button:hover {
+    -fx-color: -fx-hover-base;
+    -fx-background-color: -fx-shadow-highlight-color, -fx-outer-border, -fx-inner-border, -fx-body-color;
+}
+
+.button .ikonli-font-icon {
+    -fx-icon-color: #333333;
+    -fx-icon-size: 14px;
+}
+
+.text-field {
+    -fx-background-radius: 3px;
+    -fx-border-color: transparent;
+}
