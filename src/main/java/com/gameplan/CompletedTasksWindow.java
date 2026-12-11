@@ -1,3 +1,5 @@
+package com.gameplan;
+
 
 import javafx.collections.ObservableList;
 import javafx.scene.control.TableColumn;

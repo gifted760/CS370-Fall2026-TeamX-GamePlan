@@ -1,3 +1,5 @@
+package com.gameplan;
+
 import javafx.collections.ListChangeListener;
 import javafx.scene.Scene;
 import javafx.stage.PopupWindow;
@@ -115,6 +117,6 @@ public final class SkinManager {
     }
 
     private static String url(String fileName) {
-        return SkinManager.class.getResource(fileName).toExternalForm();
+        return SkinManager.class.getResource("/" + fileName).toExternalForm();
     }
 }

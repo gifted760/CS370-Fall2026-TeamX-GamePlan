@@ -1,3 +1,5 @@
+package com.gameplan;
+
 import java.time.LocalDate;
 
 public class TaskStreak {

@@ -1,3 +1,5 @@
+package com.gameplan;
+
 public class ExpSystem {
     public static int MaxLevel = 50;
     private static final int FirstLevelUp = 100;

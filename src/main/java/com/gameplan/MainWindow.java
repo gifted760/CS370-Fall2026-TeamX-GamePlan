@@ -1,3 +1,5 @@
+package com.gameplan;
+
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -45,7 +47,7 @@ import org.kordamp.ikonli.javafx.FontIcon;
 public class MainWindow extends Application {
 
     // A removed task, where it was in the list, and why it was removed
-    private record RemovedTask(Task task, int index, String action) {}
+    private record RemovedTask(Task task, int index, String action, int awardedXP, LocalDate completionDate) {}
 
     // Most recent removal is on top, so undo restores newest first
     private final Deque<RemovedTask> undoStack = new ArrayDeque<>();
@@ -58,6 +60,7 @@ public class MainWindow extends Application {
             FXCollections.observableArrayList();
 
     private final ExpSystem expSystem = new ExpSystem();
+    private final TaskStreak taskStreak = new TaskStreak();
     private final SortLevelExp levelExp = new SortLevelExp(expSystem);
     private final Label expLabel = new Label();
     private final ProgressBar expBar = new ProgressBar(0);
@@ -502,51 +505,74 @@ public class MainWindow extends Application {
     private void removeTask(TableView<Task> taskList, Task task, String action) {
         int index = taskList.getItems().indexOf(task);
         if (index < 0) return;
-        undoStack.push(new RemovedTask(task, index, action));
+
+        //edit 12/4 -> adding variables for streaking
+        int awardedXP = 0;
+        LocalDate completionDate = null;
+        int previousLevel = expSystem.getLevel();
+
         // Only completed tasks go into the completed table
         if (action.equals("Complete")) {
-            int previousLevel = expSystem.getLevel();
+            completionDate = LocalDate.now();
+            awardedXP = taskStreak.completeTask(
+                    task.getPoints(), completionDate
+            );
+
 
             completedTasks.add(task);
-            expSystem.earnExp(task.getPoints());
-            // Debugging
-            System.out.println("EXP earned: " + task.getPoints());
+            expSystem.earnExp(awardedXP);
+
+            System.out.println("EXP earned: " + awardedXP);
+            System.out.println("Bonus EXP: " + (awardedXP - task.getPoints()));
             System.out.println("Total EXP: " + expSystem.getTotalExp());
             System.out.println("Current level: " + expSystem.getLevel());
 
             updateExpDisplay();
 
-            if (expSystem.getLevel() > previousLevel) {
-                Alert levelUp = new Alert(Alert.AlertType.INFORMATION,
-                        "Level Up! You reached level " + expSystem.getLevel() + "!");
-
-                levelUp.setTitle("Level Up!");
-                levelUp.setHeaderText(null);
-                levelUp.showAndWait();
-            }
         }
+
+        undoStack.push(new RemovedTask(task, index, action, awardedXP, completionDate)); //use stack to hold data
+
         taskList.getItems().remove(index);
         updateUndoButton();
+
+        if (action.equals("Complete")){
+            showStreakWindow(task, awardedXP);
+        }
+
+        if (expSystem.getLevel() > previousLevel) {
+            Alert levelUp = new Alert(Alert.AlertType.INFORMATION,
+                    "Level Up! You reached level " + expSystem.getLevel() + "!");
+
+            levelUp.setTitle("Level Up!");
+            levelUp.setHeaderText(null);
+            levelUp.showAndWait();
+        }
+
     }
 
     // Put the most recently removed task back where it was
     private void undo(TableView<Task> taskList) {
-    RemovedTask last = undoStack.poll();
-    if (last == null) return;
+        RemovedTask last = undoStack.poll();
+        if (last == null) return;
 
-    if (last.action().equals("Complete")) {
-        completedTasks.remove(last.task());
+        if (last.action().equals("Complete")) {
+            completedTasks.remove(last.task());
 
-        //remove exp earned from completed tasks
-        expSystem.removeExp(last.task().getPoints());
+            //remove exp earned from completed tasks
+            expSystem.removeExp(last.awardedXP());
 
-        //update level, exp, and progress bar
-        updateExpDisplay();
+            //undo streak
+            taskStreak.undoTask(
+                    last.completionDate(), LocalDate.now()
+            );
+            //update level, exp, and progress bar
+            updateExpDisplay();
 
-        // Check if the equipped skin is still unlocked
-        SkinManager.validate(expSystem.getLevel());
-    }
-    
+            // Check if the equipped skin is still unlocked
+            SkinManager.validate(expSystem.getLevel());
+        }
+
         // Clamp in case the list got shorter since the removal
         int index = Math.min(last.index(), taskList.getItems().size());
         taskList.getItems().add(index, last.task());
@@ -571,6 +597,25 @@ public class MainWindow extends Application {
     }
     private void updateExpDisplay(){
         levelExp.updateDisplay();
+    }
+
+    private void showStreakWindow(Task task, int awardedXP){
+        LocalDate today = LocalDate.now();
+
+        int streak = taskStreak.getTasksCompletedToday(today);
+        int bonusXP = awardedXP - task.getPoints();
+        double multiplier = taskStreak.getNextMultiplier(today);
+
+        Alert streakWindow = new Alert(Alert.AlertType.INFORMATION);
+        streakWindow.setTitle("Task Completed!");
+        streakWindow.setHeaderText("Task Streak: " + streak);
+
+        streakWindow.setContentText(
+                "Base XP: " + task.getPoints() + "\nBonus XP: " + bonusXP
+                        +"\nTotal XP Earned: " + awardedXP + "\nNext XP Multiplier: "
+                        + String.format("%.1f", multiplier) + "x"
+        );
+        streakWindow.showAndWait();
     }
     public static void main(String[] args) {
         launch(args);
