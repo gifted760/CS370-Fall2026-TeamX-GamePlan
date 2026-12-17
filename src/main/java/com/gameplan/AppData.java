@@ -10,4 +10,5 @@ public class AppData {
     public final ExpSystem exp = new ExpSystem();
     public final TaskStreak streak = new TaskStreak();
     public final Categories categories = new Categories();
+    public Avatar avatar = Avatar.DEFAULT;
 }

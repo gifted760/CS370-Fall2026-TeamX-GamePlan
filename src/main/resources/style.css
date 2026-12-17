@@ -166,6 +166,27 @@
     -fx-stroke: -gold;
 }
 
+/* Avatar (AvatarView), left of the level ring */
+.avatar-view {
+    -fx-cursor: hand;
+}
+
+.avatar-backdrop {
+    -fx-fill: -header;
+    -fx-stroke: -border;
+    -fx-stroke-width: 2;
+}
+
+.avatar-flash {
+    -fx-fill: white;
+}
+
+.label.avatar-snore {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -text-muted;
+}
+
 /* Daily streak, next to the level */
 .label.streak-label {
     -fx-font-size: 14px;

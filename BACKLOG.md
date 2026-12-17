@@ -15,13 +15,9 @@ Once you reach the max level (currently 50, set in `ExpSystem.MaxLevel`), you ca
   - What carries over (skins already unlocked, streaks, completed history) and what resets?
   - Should the EXP bonus have a cap?
 
-## Avatars
+## Avatar ideas (avatars themselves are built: see `Avatar`, `AvatarArt`, `AvatarView`)
 
-An avatar shown next to the level ring in the header.
-
-- Unlocked as you play (by level, or bought in the Shop)
-- It levels up or "evolves" every X levels and changes how it looks
-- Could tie in with prestige, e.g. a special evolution or look after a prestige
-- Questions to settle:
-  - Where does the art come from: drawn, generated from simple shapes, or icon-based?
-  - How many evolution stages, and every how many levels?
+- A prestige look: add a 6th stage (see `Avatar.STAGE_LEVELS`) unlocked by prestige
+  instead of level (e.g. a golden or "shiny" version, or a star badge)
+- More avatars: Cat, Owl and Fox were on the shortlist
+- Accessories (hats, pets) bought in the Shop that work on any avatar

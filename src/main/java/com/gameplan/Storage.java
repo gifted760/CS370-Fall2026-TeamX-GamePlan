@@ -54,6 +54,7 @@ public final class Storage {
             data.completed.add(new CompletedTask(readTask(map(c.get("task"))),
                     date(c.get("completedOn")), (int) num(c.get("xp"), 0)));
         }
+        data.avatar = enumValue(Avatar.class, root.get("avatar"), Avatar.DEFAULT);
         String skin = str(root.get("skin"));
         for (SkinManager.Skin s : SkinManager.Skin.values()) {
             if (s.name().equals(skin)) {
@@ -68,6 +69,7 @@ public final class Storage {
         root.put("version", VERSION);
         root.put("totalExp", data.exp.getTotalExp());
         root.put("skin", SkinManager.getSkin().name());
+        root.put("avatar", data.avatar.name());
         root.put("streak", writeStreak(data.streak.getState()));
         root.put("categories", new LinkedHashMap<>(data.categories.asMap()));
         List<Object> tasks = new ArrayList<>();
