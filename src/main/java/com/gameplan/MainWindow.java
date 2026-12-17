@@ -63,7 +63,6 @@ public class MainWindow extends Application {
     private TaskTree taskTree;
     private TaskCalendar taskCalendar;
     private SortLevelExp levelExp;
-    private final AvatarView avatarView = new AvatarView(52);
     private final Toast toast = new Toast();
     private final Label dateLabel = new Label();
     private final Label streakLabel = new Label();
@@ -157,14 +156,13 @@ public class MainWindow extends Application {
 
         streakLabel.getStyleClass().add("streak-label");
         streakLabel.setTooltip(streakTooltip);
-        avatarView.setOnMouseClicked(e -> openShop());
-        HBox left = new HBox(18, avatarView, levelExp, streakLabel);
+        HBox left = new HBox(18, levelExp, streakLabel);
         left.setAlignment(Pos.CENTER_LEFT);
 
         Button progressButton = iconButton("Progress", "fa-bar-chart");
         progressButton.setOnAction(e -> CompletedTasksWindow.open(stage, data));
         Button shopButton = iconButton("Shop", "fa-shopping-cart");
-        shopButton.setOnAction(e -> openShop());
+        shopButton.setOnAction(e -> ShopWindow.open(stage, data.exp));
         HBox right = new HBox(10, progressButton, shopButton);
         right.setAlignment(Pos.CENTER_RIGHT);
 
@@ -322,7 +320,6 @@ public class MainWindow extends Application {
             details.append("\nNext one due: ").append(Formats.day(next.getDueDate(), today));
         }
         toast.show("fa-check-circle", "Completed \"" + task.getName() + "\"", details.toString());
-        avatarView.bounce();
         checkLevelUp(previousLevel);
     }
 
@@ -395,23 +392,7 @@ public class MainWindow extends Application {
                 message.append("\nNew skin unlocked: ").append(skin).append(" (open the Shop)");
             }
         }
-        int stage = Avatar.stageFor(level);
-        if (stage > Avatar.stageFor(previousLevel)) {
-            message.append("\nYour ").append(data.avatar).append(" evolved! New: ").append(data.avatar.getStagePart(stage));
-        }
-        for (Avatar avatar : Avatar.values()) {
-            if (avatar.getUnlockLevel() > previousLevel && avatar.getUnlockLevel() <= level) {
-                message.append("\nNew avatar unlocked: ").append(avatar).append(" (open the Shop)");
-            }
-        }
         toast.show("fa-trophy", "Level up!", message.toString(), true);
-    }
-
-    private void openShop() {
-        ShopWindow.open(stage, data, avatar -> {
-            data.avatar = avatar;
-            changed();
-        });
     }
 
     private void withSelectedTask(String verb, java.util.function.Consumer<Task> action) {
@@ -432,7 +413,6 @@ public class MainWindow extends Application {
         dateLabel.setText(today.format(HEADER_DATE));
         levelExp.updateDisplay();
         updateStreakLabel();
-        updateAvatar();
         updateCategoryFilter();
         undoButton.setDisable(undoStack.isEmpty());
         refreshViews();
@@ -476,16 +456,6 @@ public class MainWindow extends Application {
                 : "Finish at least one task every day to build a streak.\n")
                 + "Best streak: " + data.streak.getBestStreak() + " days\n"
                 + String.format("Next task today earns ×%.1f EXP", data.streak.getNextMultiplier(today)));
-    }
-
-    // Dozes off when there's a streak to lose and nothing's been finished today
-    private void updateAvatar() {
-        int level = data.exp.getLevel();
-        if (!data.avatar.isUnlocked(level)) {
-            data.avatar = Avatar.DEFAULT; // e.g. an undo dropped below its unlock level
-        }
-        boolean sleepy = data.streak.getDayStreak(today) > 0 && data.streak.getTasksCompletedToday(today) == 0;
-        avatarView.show(data.avatar, level, sleepy);
     }
 
     private void updateCategoryFilter() {
